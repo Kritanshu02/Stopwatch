@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+        .hrs, .min, .sec {
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
+  margin: 0 5px;
+  font-family: sans-serif;
+}
+.colon {
+  font-size: 30px;
+  font-weight: bold;
+  color: #666;
+}
+#btn, #reset{
+  padding: 10px 20px;
+  margin: 10px 5px 0px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  font-family:sans-serif;
+  background-color: #231f1f;
+  color: white;
+}
+
+    </style>
+</head>
+<body>
+    <span  class="hrs">00 </span>
+<span  class="colon">: </span>
+
+<span  class="min">00 </span>
+<span  class="colon">: </span>
+
+<span  class="sec">00</span>
+
+  <button id="btn">start</button>
+  <button id="reset">Reset</button>
+  <script>
+    let sec = document.getElementsByClassName("sec");
+let min = document.getElementsByClassName("min");
+let hrs = document.getElementsByClassName("hrs");
+let btn = document.getElementById("btn");
+let reset = document.getElementById("reset");
+
+let count = 0;
+let minutes = 0;
+let hours = 0;
+let endtime = 59 * 1000;
+let settime;
+
+btn.addEventListener("click", () => {
+  start();
+});
+
+reset.addEventListener("click", () => {
+  count = 0;
+  minutes = 0;
+  hours = 0;
+  clearInterval(settime);
+  sec[0].textContent = pad(count);
+  min[0].textContent = pad(minutes);
+  hrs[0].textContent = pad(hours);
+});
+
+function start() {
+  settime = setInterval(function () {
+    count++;
+    if (count >= endtime / 1000) {
+      count = 0;
+      minutes++;
+    }
+    if (minutes >= 59) {
+      minutes = 0;
+      hours++;
+    }
+
+    sec[0].textContent = pad(count);
+    min[0].textContent = pad(minutes);
+    hrs[0].textContent = pad(hours);
+  }, 1000);
+
+  // setTimeout(()=>clearInterval(settime),endtime)
+}
+
+function pad(value) {
+  if (value < 10) {
+    return '0' + value;
+  }
+  return value.toString();
+}
+
+  </script>
+</body>
+</html>
